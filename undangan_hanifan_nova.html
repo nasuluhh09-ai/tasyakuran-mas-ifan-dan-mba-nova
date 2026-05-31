@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tasyakuran - Hanifan & Nova</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --gold: #b8964a;
+  --gold-light: #d4b06a;
+  --gold-pale: #f5edd8;
+  --green-dark: #1a2e1a;
+  --green-mid: #2d4a2d;
+  --green-light: #4a7a4a;
+  --cream: #faf6ef;
+  --text-dark: #1a1a1a;
+  --text-muted: #5a5a4a;
+}
+body { font-family: 'Nunito', sans-serif; background: var(--green-dark); color: var(--text-dark); min-height: 100vh; }
+.page { max-width: 480px; margin: 0 auto; background: var(--cream); min-height: 100vh; position: relative; overflow: hidden; }
+
+/* ── INPUT NAMA SCREEN ── */
+.nama-screen {
+  background: var(--green-dark);
+  min-height: 100vh;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 3rem 2rem;
+  position: relative; text-align: center;
+}
+.nama-screen::before {
+  content:'';
+  position:absolute; inset:0;
+  background: radial-gradient(ellipse at 30% 30%, rgba(184,150,74,0.07) 0%, transparent 60%),
+              radial-gradient(ellipse at 70% 70%, rgba(184,150,74,0.07) 0%, transparent 60%);
+}
+.corner { position: absolute; width: 30px; height: 30px; border-color: var(--gold); border-style: solid; opacity: 0.6; }
+.corner-tl { top: 20px; left: 20px; border-width: 2px 0 0 2px; }
+.corner-tr { top: 20px; right: 20px; border-width: 2px 2px 0 0; }
+.corner-bl { bottom: 20px; left: 20px; border-width: 0 0 2px 2px; }
+.corner-br { bottom: 20px; right: 20px; border-width: 0 2px 2px 0; }
+
+.nama-bismillah { font-family: 'Amiri', serif; font-size: 1.6rem; color: var(--gold-light); margin-bottom: 1.2rem; position: relative; }
+.divider { display: flex; align-items: center; gap: 12px; margin: 0.7rem 0; }
+.divider-line { flex: 1; height: 1px; background: linear-gradient(to right, transparent, var(--gold), transparent); }
+.divider-diamond { width: 6px; height: 6px; background: var(--gold); transform: rotate(45deg); flex-shrink: 0; }
+
+.nama-intro { position: relative; }
+.nama-label-top { font-size: 10px; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 0.3rem; }
+.nama-title { font-family: 'Amiri', serif; font-size: 1.8rem; color: #fff; margin-bottom: 0.2rem; }
+.nama-sub { font-size: 11px; color: rgba(255,255,255,0.4); letter-spacing: 1px; margin-bottom: 1.5rem; }
+
+.input-wrap { position: relative; width: 100%; max-width: 300px; margin: 0 auto 0.5rem; }
+.input-nama {
+  width: 100%;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(184,150,74,0.4);
+  border-radius: 4px;
+  color: #fff;
+  font-family: 'Nunito', sans-serif;
+  font-size: 15px;
+  padding: 12px 16px;
+  text-align: center;
+  outline: none;
+  transition: border-color 0.3s;
+  letter-spacing: 0.5px;
+}
+.input-nama::placeholder { color: rgba(255,255,255,0.25); font-size: 13px; letter-spacing: 1px; }
+.input-nama:focus { border-color: var(--gold); }
+.err-msg { font-size: 11px; color: #e07070; letter-spacing: 1px; min-height: 16px; margin-bottom: 0.8rem; }
+
+.btn-lanjut {
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold-light);
+  font-family: 'Nunito', sans-serif;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  padding: 11px 28px;
+  cursor: pointer;
+  transition: all 0.3s;
+  position: relative;
+}
+.btn-lanjut:hover { background: rgba(184,150,74,0.15); }
+
+/* ── COVER ── */
+.cover {
+  background: var(--green-dark);
+  min-height: 100vh;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 3rem 2rem;
+  position: relative; text-align: center;
+}
+.cover::before {
+  content:'';
+  position:absolute; inset:0;
+  background: radial-gradient(ellipse at 20% 20%, rgba(184,150,74,0.08) 0%, transparent 60%),
+              radial-gradient(ellipse at 80% 80%, rgba(184,150,74,0.08) 0%, transparent 60%);
+}
+.ornament-top, .ornament-bottom { position:absolute; width:200px; opacity:0.25; }
+.ornament-top { top:0; left:50%; transform:translateX(-50%); }
+.ornament-bottom { bottom:0; left:50%; transform:translateX(-50%) rotate(180deg); }
+
+.cover-eyebrow { font-size:10px; font-weight:600; letter-spacing:5px; color:var(--gold-light); text-transform:uppercase; margin-bottom:0.5rem; position:relative; }
+.cover-bismillah { font-family:'Amiri',serif; font-size:1.8rem; color:var(--gold-light); margin-bottom:1rem; position:relative; line-height:1.6; }
+.groom-name, .bride-name { font-family:'Amiri',serif; font-size:2.2rem; color:#fff; line-height:1.2; position:relative; }
+.and-text { font-family:'Amiri',serif; font-size:1.3rem; color:var(--gold-light); margin:0.2rem 0; position:relative; }
+
+.kepada-wrap { position:relative; margin: 1rem 0 0.5rem; }
+.kepada-kecil { font-size:10px; color:rgba(255,255,255,0.4); letter-spacing:2px; text-transform:uppercase; margin-bottom:5px; }
+.kepada-nama { font-family:'Amiri',serif; font-size:1.3rem; color:var(--gold-light); }
+
+.btn-open {
+  position:relative; margin-top:1.3rem;
+  background:transparent;
+  border:1px solid var(--gold);
+  color:var(--gold-light);
+  font-family:'Nunito',sans-serif;
+  font-size:11px; letter-spacing:3px; text-transform:uppercase;
+  padding:11px 28px; cursor:pointer; transition:all 0.3s;
+}
+.btn-open:hover { background:rgba(184,150,74,0.15); }
+
+/* ── MAIN CONTENT ── */
+section { padding: 2.5rem 1.8rem; position: relative; }
+section + section { border-top: 1px solid rgba(184,150,74,0.15); }
+.section-label { font-size:10px; letter-spacing:4px; text-transform:uppercase; color:var(--gold); font-weight:600; margin-bottom:0.4rem; text-align:center; }
+.section-title { font-family:'Amiri',serif; font-size:1.5rem; color:var(--green-dark); text-align:center; margin-bottom:1.2rem; }
+
+.opening-section { background:var(--cream); text-align:center; }
+.arabic-quote { font-family:'Amiri',serif; font-size:1.3rem; color:var(--green-mid); line-height:2; margin:0.8rem 0; direction:rtl; }
+.opening-body { font-size:13px; color:var(--text-muted); line-height:1.9; margin:1rem 0; }
+
+.couple-block { background:#fff; border:1px solid rgba(184,150,74,0.2); border-radius:12px; padding:1.2rem 1.4rem; margin:0.8rem 0; text-align:left; }
+.couple-role { font-size:9px; letter-spacing:3px; text-transform:uppercase; color:var(--gold); font-weight:700; margin-bottom:0.4rem; }
+.couple-name { font-family:'Amiri',serif; font-size:1.5rem; color:var(--green-dark); margin-bottom:0.3rem; }
+.couple-parents { font-size:12px; color:var(--text-muted); line-height:1.7; }
+.alm { color:var(--green-light); font-style:italic; font-size:11px; }
+.amp-wrap { text-align:center; padding:0.3rem 0; }
+.amp-big { font-family:'Amiri',serif; font-size:2.5rem; color:var(--gold); }
+
+.event-section { background:var(--green-dark); text-align:center; }
+.event-section .section-title { color:#fff; }
+.event-section .section-label { color:var(--gold-light); }
+.event-intro { font-size:13px; color:rgba(255,255,255,0.55); line-height:1.9; margin-bottom:1.5rem; }
+.event-card { background:rgba(255,255,255,0.06); border:1px solid rgba(184,150,74,0.25); border-radius:12px; padding:1.5rem; margin:0.8rem 0; }
+.event-type { font-size:9px; letter-spacing:3px; text-transform:uppercase; color:var(--gold-light); font-weight:700; margin-bottom:1rem; }
+.event-day { font-family:'Amiri',serif; font-size:1.1rem; color:rgba(255,255,255,0.6); }
+.event-date-big { font-family:'Amiri',serif; font-size:3.2rem; color:#fff; line-height:1; }
+.event-month { font-size:11px; letter-spacing:3px; text-transform:uppercase; color:var(--gold-light); margin:0.3rem 0 1rem; }
+.event-row { display:flex; align-items:center; justify-content:center; gap:8px; font-size:13px; color:rgba(255,255,255,0.65); margin:0.4rem 0; }
+.event-row svg { opacity:0.7; flex-shrink:0; }
+
+.tausyiah-card { background:rgba(184,150,74,0.08); border:1px solid rgba(184,150,74,0.2); border-radius:12px; padding:1.2rem 1.4rem; margin-top:1rem; text-align:left; }
+.tausyiah-label { font-size:9px; letter-spacing:3px; text-transform:uppercase; color:var(--gold-light); font-weight:700; margin-bottom:0.7rem; }
+.ustadz-name { font-family:'Amiri',serif; font-size:1.2rem; color:#fff; margin-bottom:0.3rem; }
+.ustadz-tema { font-size:12px; color:rgba(255,255,255,0.55); font-style:italic; line-height:1.6; }
+.ustadz-tema span { color:var(--gold-light); font-style:normal; }
+
+.btn-maps {
+  display:inline-flex; align-items:center; gap:8px;
+  margin-top:1.2rem;
+  background:transparent; border:1px solid var(--gold);
+  color:var(--gold-light); font-family:'Nunito',sans-serif;
+  font-size:11px; letter-spacing:2px; text-transform:uppercase;
+  padding:10px 20px; cursor:pointer; border-radius:4px;
+  text-decoration:none; transition:all 0.3s;
+}
+.btn-maps:hover { background:rgba(184,150,74,0.15); }
+
+.closing-section { background:var(--cream); text-align:center; }
+.closing-body { font-size:13px; color:var(--text-muted); line-height:1.9; margin:1rem 0; }
+.doa-card { background:#fff; border-left:3px solid var(--gold); border-radius:0 8px 8px 0; padding:1.2rem 1.4rem; margin:1.2rem 0; text-align:left; }
+.doa-arabic { font-family:'Amiri',serif; font-size:1.2rem; color:var(--green-mid); line-height:1.8; direction:rtl; margin-bottom:0.6rem; }
+.doa-latin { font-size:12px; color:var(--text-muted); font-style:italic; line-height:1.7; margin-bottom:0.5rem; }
+.doa-trans { font-size:12px; color:var(--text-muted); line-height:1.7; }
+.closing-salam { font-size:13px; color:var(--text-muted); margin:1rem 0 0.5rem; }
+.closing-family { font-family:'Amiri',serif; font-size:1.1rem; color:var(--green-dark); margin:0.3rem 0; line-height:1.7; }
+.hashtag { font-size:11px; letter-spacing:2px; color:var(--gold); margin-top:1.5rem; opacity:0.8; }
+.footer { background:var(--green-dark); text-align:center; padding:1.5rem; font-size:11px; color:rgba(255,255,255,0.2); }
+
+.rsvp-section { background: var(--green-dark); text-align: center; }
+.rsvp-section .section-label { color: var(--gold-light); }
+.rsvp-section .section-title { color: #fff; }
+.rsvp-body { font-size: 13px; color: rgba(255,255,255,0.55); line-height: 1.9; margin: 1rem 0 1.5rem; }
+
+.rsvp-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(184,150,74,0.2); border-radius: 12px; padding: 1.2rem; margin-bottom: 1.2rem; }
+.rsvp-card-label { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold-light); margin-bottom: 0.8rem; }
+.rsvp-counter { display: flex; align-items: center; justify-content: center; gap: 1.2rem; }
+.counter-btn {
+  width: 36px; height: 36px;
+  background: transparent; border: 1px solid rgba(184,150,74,0.4);
+  color: var(--gold-light); font-size: 20px; line-height: 1;
+  cursor: pointer; border-radius: 4px; transition: all 0.2s;
+}
+.counter-btn:hover { background: rgba(184,150,74,0.15); }
+.counter-val { font-family: 'Amiri', serif; font-size: 2rem; color: #fff; min-width: 40px; }
+.rsvp-counter-sub { font-size: 11px; color: rgba(255,255,255,0.35); margin-top: 0.5rem; letter-spacing: 1px; }
+
+.rsvp-buttons { display: flex; gap: 10px; margin-bottom: 1.2rem; }
+.btn-hadir {
+  flex: 1; padding: 11px 8px;
+  background: transparent; border: 1px solid rgba(184,150,74,0.3);
+  color: rgba(255,255,255,0.4); font-family: 'Nunito', sans-serif;
+  font-size: 12px; letter-spacing: 1px; cursor: pointer;
+  border-radius: 4px; transition: all 0.3s;
+}
+.btn-hadir.aktif { border-color: var(--gold); color: var(--gold-light); background: rgba(184,150,74,0.1); }
+
+.btn-wa {
+  display: inline-flex; align-items: center; gap: 8px;
+  width: 100%; justify-content: center;
+  background: #25D366; border: none;
+  color: #fff; font-family: 'Nunito', sans-serif;
+  font-size: 13px; font-weight: 600; letter-spacing: 1px;
+  padding: 13px 20px; cursor: pointer; border-radius: 6px;
+  transition: all 0.3s;
+}
+.btn-wa:hover { background: #1ebe5d; }
+
+.main-content { display:none; }
+.main-content.open { display:block; }
+.fade-in { opacity:0; transform:translateY(20px); transition:opacity 0.7s ease, transform 0.7s ease; }
+.fade-in.visible { opacity:1; transform:translateY(0); }
+
+/* hide cover / nama screen */
+.hidden { display:none !important; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ── SCREEN 1: INPUT NAMA ── -->
+  <div class="nama-screen" id="namaScreen">
+    <div class="corner corner-tl"></div>
+    <div class="corner corner-tr"></div>
+    <div class="corner corner-bl"></div>
+    <div class="corner corner-br"></div>
+
+    <p class="nama-bismillah">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
+    <div class="divider"><div class="divider-line"></div><div class="divider-diamond"></div><div class="divider-line"></div></div>
+
+    <div class="nama-intro">
+      <p class="nama-label-top">Undangan Tasyakuran</p>
+      <p class="nama-title">Hanifan & Nova</p>
+      <p class="nama-sub">Silakan masukkan nama Anda sebelum membuka undangan</p>
+    </div>
+
+    <div class="input-wrap">
+      <input class="input-nama" id="inputNama" type="text" placeholder="Nama lengkap Anda..." maxlength="60" autocomplete="off" />
+    </div>
+    <p class="err-msg" id="errMsg"></p>
+
+    <button class="btn-lanjut" onclick="lanjutKeCover()">✦ Lanjutkan ✦</button>
+  </div>
+
+  <!-- ── SCREEN 2: COVER ── -->
+  <div class="cover hidden" id="coverScreen">
+    <div class="corner corner-tl"></div>
+    <div class="corner corner-tr"></div>
+    <div class="corner corner-bl"></div>
+    <div class="corner corner-br"></div>
+
+    <svg class="ornament-top" viewBox="0 0 200 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M100 0 Q130 30 100 60 Q70 30 100 0Z" fill="#b8964a" opacity="0.5"/>
+      <path d="M60 10 Q80 40 60 70" stroke="#b8964a" stroke-width="0.5" fill="none"/>
+      <path d="M140 10 Q120 40 140 70" stroke="#b8964a" stroke-width="0.5" fill="none"/>
+      <path d="M20 0 Q50 20 40 50 Q30 20 20 0Z" fill="#b8964a" opacity="0.3"/>
+      <path d="M180 0 Q150 20 160 50 Q170 20 180 0Z" fill="#b8964a" opacity="0.3"/>
+      <line x1="0" y1="80" x2="200" y2="80" stroke="#b8964a" stroke-width="0.5" opacity="0.4"/>
+      <circle cx="100" cy="80" r="3" fill="#b8964a" opacity="0.6"/>
+      <circle cx="40" cy="80" r="2" fill="#b8964a" opacity="0.4"/>
+      <circle cx="160" cy="80" r="2" fill="#b8964a" opacity="0.4"/>
+    </svg>
+
+    <p class="cover-eyebrow">Tasyakuran</p>
+    <p class="cover-bismillah">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
+    <div class="divider" style="position:relative;"><div class="divider-line"></div><div class="divider-diamond"></div><div class="divider-line"></div></div>
+    <p class="groom-name" style="position:relative;">Hanifan Nur Fitrianto</p>
+    <p class="and-text">&</p>
+    <p class="bride-name" style="position:relative;">Nova Indriyani</p>
+    <div class="divider" style="position:relative;"><div class="divider-line"></div><div class="divider-diamond"></div><div class="divider-line"></div></div>
+
+    <div class="kepada-wrap">
+      <p class="kepada-kecil">Kepada Yth.</p>
+      <p class="kepada-nama" id="coverNama">Tamu Undangan</p>
+    </div>
+
+    <button class="btn-open" onclick="bukaUndangan()">✦ Buka Undangan ✦</button>
+
+    <svg class="ornament-bottom" viewBox="0 0 200 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M100 0 Q130 30 100 60 Q70 30 100 0Z" fill="#b8964a" opacity="0.5"/>
+      <path d="M60 10 Q80 40 60 70" stroke="#b8964a" stroke-width="0.5" fill="none"/>
+      <path d="M140 10 Q120 40 140 70" stroke="#b8964a" stroke-width="0.5" fill="none"/>
+      <line x1="0" y1="80" x2="200" y2="80" stroke="#b8964a" stroke-width="0.5" opacity="0.4"/>
+    </svg>
+  </div>
+
+  <!-- ── SCREEN 3: ISI UNDANGAN ── -->
+  <div class="main-content" id="mainContent">
+
+    <section class="opening-section fade-in">
+      <p class="section-label">Assalamu'alaikum Wr. Wb.</p>
+      <h2 class="section-title">Mempelai Kami</h2>
+      <div class="divider"><div class="divider-line"></div><div class="divider-diamond"></div><div class="divider-line"></div></div>
+      <p class="arabic-quote">سُبْحَانَ الَّذِي خَلَقَ الْأَزْوَاجَ كُلَّهَا</p>
+      <p class="opening-body">
+        Maha Suci Allah yang telah menciptakan makhluk-Nya berpasang-pasangan.<br><br>
+        Puji syukur kehadirat Allah SWT, dengan ini kami mengabarkan bahwa putra-putri kami telah melaksanakan akad nikah pada <strong>15 Mei 2026</strong> di Dusun Sambeng, Bantarbolang, Pemalang.
+      </p>
+      <div class="couple-block">
+        <p class="couple-role">Mempelai Pria</p>
+        <p class="couple-name">Hanifan Nur Fitrianto</p>
+        <p class="couple-parents">Putra kedua dari<br><span class="alm">(Alm.)</span> <strong>Bapak Salikan</strong> &amp; <strong>Ibu Sri Mujiati</strong></p>
+      </div>
+      <div class="amp-wrap"><span class="amp-big">&</span></div>
+      <div class="couple-block">
+        <p class="couple-role">Mempelai Wanita</p>
+        <p class="couple-name">Nova Indriyani</p>
+        <p class="couple-parents">Putri pertama dari<br><strong>Bapak Agus Muslim</strong> &amp; <strong>Ibu Wastati</strong></p>
+      </div>
+    </section>
+
+    <section class="event-section fade-in">
+      <p class="section-label">Detail Acara</p>
+      <h2 class="section-title">Tasyakuran</h2>
+      <p class="event-intro">Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk hadir dalam acara tasyakuran pernikahan putra-putri kami.</p>
+      <div class="event-card">
+        <p class="event-type">Waktu & Tempat</p>
+        <p class="event-day">Ahad</p>
+        <p class="event-date-big">7</p>
+        <p class="event-month">Juni 2026</p>
+        <div class="divider" style="margin:0.8rem 0;"><div class="divider-line" style="background:linear-gradient(to right,transparent,rgba(184,150,74,0.4),transparent);"></div><div class="divider-diamond"></div><div class="divider-line" style="background:linear-gradient(to right,transparent,rgba(184,150,74,0.4),transparent);"></div></div>
+        <div class="event-row">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          Pukul 08.00 – 10.00 WIB
+        </div>
+        <div class="event-row">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Aula Masjid Nurul Iman, Cijantung
+        </div>
+      </div>
+      <div class="tausyiah-card">
+        <p class="tausyiah-label">Tausyiah</p>
+        <p class="ustadz-name">Ustadz Saad Mubarok, Lc.</p>
+        <p class="ustadz-tema">Tema: <span>"Menjemput Berkah dengan Menikah"</span></p>
+      </div>
+      <a class="btn-maps" href="https://maps.google.com/?q=Masjid+Nurul+Iman+Cijantung" target="_blank">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Petunjuk Lokasi
+      </a>
+    </section>
+
+    <section class="rsvp-section fade-in">
+      <p class="section-label">Konfirmasi Kehadiran</p>
+      <h2 class="section-title">Apakah Anda Hadir?</h2>
+      <div class="divider"><div class="divider-line"></div><div class="divider-diamond"></div><div class="divider-line"></div></div>
+      <p class="rsvp-body">Mohon konfirmasi kehadiran Anda agar kami dapat mempersiapkan segalanya dengan sebaik-baiknya.</p>
+
+      <div class="rsvp-card">
+        <p class="rsvp-card-label">Jumlah Tamu</p>
+        <div class="rsvp-counter">
+          <button class="counter-btn" onclick="ubahJumlah(-1)">−</button>
+          <span class="counter-val" id="jumlahTamu">1</span>
+          <button class="counter-btn" onclick="ubahJumlah(1)">+</button>
+        </div>
+        <p class="rsvp-counter-sub">orang (termasuk Anda)</p>
+      </div>
+
+      <div class="rsvp-buttons">
+        <button class="btn-hadir aktif" id="btnHadir" onclick="pilihKehadiran('hadir')">✓ Insya Allah Hadir</button>
+        <button class="btn-hadir" id="btnTidak" onclick="pilihKehadiran('tidak')">✗ Belum Bisa Hadir</button>
+      </div>
+
+      <button class="btn-wa" onclick="kirimWA()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Kirim Konfirmasi via WhatsApp
+      </button>
+    </section>
+
+    <section class="closing-section fade-in">
+      <p class="section-label">Penutup</p>
+      <h2 class="section-title">Doa & Harapan</h2>
+      <div class="divider"><div class="divider-line"></div><div class="divider-diamond"></div><div class="divider-line"></div></div>
+      <p class="closing-body">Merupakan suatu kebahagiaan dan kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa dan restu kepada kedua mempelai.</p>
+      <div class="doa-card">
+        <p class="doa-arabic">بَارَكَ اللهُ لَكَ وَبَارَكَ عَلَيْكَ وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</p>
+        <p class="doa-latin">Barakallahu laka wa baaraka 'alaika wa jama'a bainakumaa fii khoir.</p>
+        <p class="doa-trans">"Semoga Allah memberkahimu di waktu bahagia dan memberkahimu di waktu susah, serta semoga Allah mempersatukan kalian berdua dalam kebaikan."</p>
+      </div>
+      <p class="closing-salam">Wassalamu'alaikum Warahmatullahi Wabarakatuh</p>
+      <p style="font-size:12px;color:var(--text-muted);margin-top:1.2rem;">Kami yang berbahagia,</p>
+      <p class="closing-family">Keluarga Ibu Sri Mujiati</p>
+      <p style="font-size:13px;color:var(--text-muted);margin:0.2rem 0;">&</p>
+      <p class="closing-family">Keluarga Bapak Agus Muslim</p>
+      <p class="hashtag">#HanifanDanNova</p>
+    </section>
+
+    <div class="footer">Dibuat dengan penuh cinta &nbsp;·&nbsp; Tasyakuran Hanifan & Nova</div>
+  </div>
+
+</div>
+<script>
+  var namaTamu = '';
+  var statusHadir = 'hadir';
+  var jumlah = 1;
+
+  document.getElementById('inputNama').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') lanjutKeCover();
+  });
+
+  function lanjutKeCover() {
+    var val = document.getElementById('inputNama').value.trim();
+    if (!val) {
+      document.getElementById('errMsg').textContent = '✦ Mohon masukkan nama Anda terlebih dahulu';
+      document.getElementById('inputNama').focus();
+      return;
+    }
+    document.getElementById('errMsg').textContent = '';
+    namaTamu = val;
+    document.getElementById('coverNama').textContent = namaTamu;
+    document.getElementById('namaScreen').classList.add('hidden');
+    document.getElementById('coverScreen').classList.remove('hidden');
+    window.scrollTo(0, 0);
+  }
+
+  function bukaUndangan() {
+    document.getElementById('coverScreen').classList.add('hidden');
+    var mc = document.getElementById('mainContent');
+    mc.classList.add('open');
+    window.scrollTo(0, 0);
+    setTimeout(function() {
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(e) {
+          if (e.isIntersecting) e.target.classList.add('visible');
+        });
+      }, { threshold: 0.1 });
+      document.querySelectorAll('.fade-in').forEach(function(el) { observer.observe(el); });
+    }, 100);
+  }
+
+  function ubahJumlah(delta) {
+    jumlah = Math.max(1, Math.min(10, jumlah + delta));
+    document.getElementById('jumlahTamu').textContent = jumlah;
+  }
+
+  function pilihKehadiran(status) {
+    statusHadir = status;
+    document.getElementById('btnHadir').classList.toggle('aktif', status === 'hadir');
+    document.getElementById('btnTidak').classList.toggle('aktif', status === 'tidak');
+  }
+
+  function kirimWA() {
+    var nomorWA = '6281934415990';
+    var pesan;
+    if (statusHadir === 'hadir') {
+      pesan = 'Assalamu\'alaikum,\n\nSaya *' + namaTamu + '* ingin mengkonfirmasi kehadiran dalam acara Tasyakuran Pernikahan Hanifan & Nova.\n\n✅ *Status:* Insya Allah Hadir\n👥 *Jumlah Tamu:* ' + jumlah + ' orang\n\nJazakallahu khairan. 🤲';
+    } else {
+      pesan = 'Assalamu\'alaikum,\n\nSaya *' + namaTamu + '* mohon maaf tidak dapat hadir dalam acara Tasyakuran Pernikahan Hanifan & Nova.\n\n❌ *Status:* Belum Bisa Hadir\n\nSemoga acaranya berjalan lancar dan penuh berkah. 🤲';
+    }
+    var url = 'https://wa.me/' + nomorWA + '?text=' + encodeURIComponent(pesan);
+    window.open(url, '_blank');
+  }
+</script>
+</body>
+</html>
